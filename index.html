@@ -3,31 +3,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIBOK STORE</title>
+    <title>SIBOK STORE | SECURE TERMINAL</title>
     <style>
-        body { background: #050505; color: #00ff00; font-family: 'Segoe UI', sans-serif; text-align: center; padding: 40px; }
-        .box { border: 2px solid #00ff00; border-radius: 20px; padding: 30px; box-shadow: 0 0 20px #00ff00; max-width: 600px; margin: auto; background: #000; }
-        h1 { color: #fff; text-shadow: 0 0 10px #00ff00; letter-spacing: 5px; }
-        .cmd-box { background: #111; color: #00ccff; padding: 20px; border-radius: 10px; border: 1px dashed #00ff00; margin: 20px 0; font-family: monospace; font-size: 14px; }
-        .key-display { font-size: 28px; color: #ffff00; font-weight: bold; margin: 10px; border: 1px solid #333; display: inline-block; padding: 10px 20px; }
-        .footer { margin-top: 30px; font-size: 12px; color: #555; }
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+        body { 
+            background: #000; 
+            color: #00ff41; 
+            font-family: 'Share Tech Mono', monospace; 
+            text-align: center; 
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container { 
+            border: 1px solid #00ff41; 
+            border-radius: 10px; 
+            padding: 30px; 
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2); 
+            max-width: 700px; 
+            margin: 50px auto; 
+            background: rgba(0, 20, 0, 0.9);
+        }
+
+        h1 { 
+            font-size: 3em; 
+            margin: 10px 0; 
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #fff;
+            text-shadow: 0 0 10px #00ff41;
+        }
+
+        .status-bar {
+            background: #111;
+            padding: 10px;
+            font-size: 0.9em;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #00ff41;
+        }
+
+        .section-title {
+            color: #ffff00;
+            font-size: 1.2em;
+            margin-top: 25px;
+            text-decoration: underline;
+        }
+
+        .cmd-box { 
+            background: #000; 
+            color: #00ccff; 
+            padding: 20px; 
+            border-radius: 5px; 
+            border: 1px dashed #00ff41; 
+            margin: 15px 0; 
+            font-size: 14px; 
+            word-break: break-all;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cmd-box:hover {
+            background: #001a00;
+            box-shadow: 0 0 10px #00ff41;
+        }
+
+        .key-box { 
+            font-size: 18px; 
+            color: #ff3e3e; 
+            font-weight: bold; 
+            background: #1a0000;
+            padding: 15px;
+            border: 1px solid #ff3e3e;
+            margin: 15px 0;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            background: #00ff41;
+            color: #000;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #fff;
+            box-shadow: 0 0 20px #fff;
+        }
+
+        .footer { 
+            margin-top: 40px; 
+            font-size: 0.8em; 
+            color: #444; 
+        }
+
+        .glow {
+            animation: glow 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #00ff41; }
+            to { text-shadow: 0 0 15px #00ff41; }
+        }
     </style>
 </head>
 <body>
-    <div class="box">
+
+    <div class="container">
+        <div class="status-bar">
+            SYSTEM STATUS: <span class="glow" style="color:#00ff41;">● ENCRYPTED</span> | SERVER: <span style="color:#00ff41;">ONLINE</span>
+        </div>
+
         <h1>SIBOK STORE</h1>
-        <p style="color: #ccc;">PREMIUM SYSTEM OPTIMIZER</p>
-        
-        <p style="color: #00ff00; margin-top: 30px;">[ COPY COMMAND ]</p>
+        <p style="color: #888;">ADVANCED SYSTEM INJECTOR - PREMIER EDITION</p>
+
+        <div class="section-title">[ STEP 01: TERMINAL DEPLOYMENT ]</div>
+        <p style="font-size: 0.9em;">Copy the command below and paste it into Termux:</p>
         <div class="cmd-box">
             curl -sL https://raw.githubusercontent.com/sibok222/sibok_store/main/store.sh | bash
         </div>
 
-        <p style="color: #00ff00;">[ ACCESS KEY ]</p>
-        <div class="key-display">ADMIN_SIBOK</div>
-        
-        <p style="font-size: 13px; color: #aaa;">Paste command in Termux and use the key to activate.</p>
+        <div class="section-title">[ STEP 02: ENCRYPTED ACCESS KEY ]</div>
+        <p style="font-size: 0.9em;">Use this key when prompted by the system:</p>
+        <div class="key-box">
+            SIBOKxSACHI_optimize.secure@2026_V1.1
+        </div>
+
+        <a href="#" class="btn">DOWNLOAD RECOVERY LOGS</a>
+
+        <div class="footer">
+            &copy; 2026 SIBOK STORE INFRASTRUCTURE | ALL RIGHTS RESERVED.<br>
+            AUTHORIZED BY ADMIN SIBOK
+        </div>
     </div>
-    <div class="footer">ADMIN SIBOK © 2026</div>
+
 </body>
 </html>

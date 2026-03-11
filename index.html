@@ -3,147 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIBOK STORE | SECURE TERMINAL</title>
+    <title>SIBOK STORE | ULTRA PREMIER</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
 
         body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
             background: #000; 
-            color: #00ff41; 
             font-family: 'Share Tech Mono', monospace; 
-            text-align: center; 
-            padding: 20px;
-            margin: 0;
+        }
+
+        /* 3D Animation Canvas */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
         }
 
         .container { 
-            border: 1px solid #00ff41; 
-            border-radius: 10px; 
+            position: relative;
+            background: rgba(0, 0, 0, 0.85);
+            border: 2px solid #00ff41; 
+            border-radius: 15px; 
             padding: 30px; 
-            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2); 
-            max-width: 700px; 
-            margin: 50px auto; 
-            background: rgba(0, 20, 0, 0.9);
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.4); 
+            max-width: 600px; 
+            margin: 10vh auto; 
+            text-align: center;
+            backdrop-filter: blur(5px);
         }
 
-        h1 { 
-            font-size: 3em; 
-            margin: 10px 0; 
-            text-transform: uppercase;
-            letter-spacing: 5px;
-            color: #fff;
-            text-shadow: 0 0 10px #00ff41;
-        }
-
-        .status-bar {
-            background: #111;
-            padding: 10px;
-            font-size: 0.9em;
-            border-radius: 5px;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #00ff41;
-        }
-
-        .section-title {
-            color: #ffff00;
-            font-size: 1.2em;
-            margin-top: 25px;
-            text-decoration: underline;
-        }
-
+        h1 { font-size: 2.8em; color: #fff; text-shadow: 0 0 15px #00ff41; margin: 10px 0; letter-spacing: 4px; }
+        
         .cmd-box { 
             background: #000; 
             color: #00ccff; 
-            padding: 20px; 
-            border-radius: 5px; 
+            padding: 15px; 
             border: 1px dashed #00ff41; 
-            margin: 15px 0; 
-            font-size: 14px; 
+            margin: 20px 0; 
+            font-size: 13px; 
             word-break: break-all;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .cmd-box:hover {
-            background: #001a00;
-            box-shadow: 0 0 10px #00ff41;
+            box-shadow: inset 0 0 10px rgba(0, 255, 65, 0.2);
         }
 
         .key-box { 
-            font-size: 18px; 
+            font-size: 17px; 
             color: #ff3e3e; 
-            font-weight: bold; 
             background: #1a0000;
             padding: 15px;
             border: 1px solid #ff3e3e;
-            margin: 15px 0;
             display: block;
-            letter-spacing: 1px;
+            margin: 10px 0;
         }
 
-        .btn {
-            background: #00ff41;
-            color: #000;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: bold;
-            display: inline-block;
-            margin-top: 20px;
-            transition: 0.3s;
-        }
-
-        .btn:hover {
-            background: #fff;
-            box-shadow: 0 0 20px #fff;
-        }
-
-        .footer { 
-            margin-top: 40px; 
-            font-size: 0.8em; 
-            color: #444; 
-        }
-
-        .glow {
-            animation: glow 1s ease-in-out infinite alternate;
-        }
-
-        @keyframes glow {
-            from { text-shadow: 0 0 5px #00ff41; }
-            to { text-shadow: 0 0 15px #00ff41; }
-        }
+        .status { color: #00ff41; font-size: 0.9em; margin-bottom: 20px; }
+        .footer { margin-top: 25px; font-size: 0.8em; color: #555; }
     </style>
 </head>
 <body>
 
+    <canvas id="matrix-canvas"></canvas>
+
     <div class="container">
-        <div class="status-bar">
-            SYSTEM STATUS: <span class="glow" style="color:#00ff41;">● ENCRYPTED</span> | SERVER: <span style="color:#00ff41;">ONLINE</span>
-        </div>
-
+        <div class="status">SYSTEM ENCRYPTION: ACTIVE | SERVER: ONLINE</div>
         <h1>SIBOK STORE</h1>
-        <p style="color: #888;">ADVANCED SYSTEM INJECTOR - PREMIER EDITION</p>
+        <p style="color: #aaa;">3D PREMIER SYSTEM OPTIMIZER</p>
 
-        <div class="section-title">[ STEP 01: TERMINAL DEPLOYMENT ]</div>
-        <p style="font-size: 0.9em;">Copy the command below and paste it into Termux:</p>
+        <p style="color: #ffff00; margin-top: 20px;">[ 1. DEPLOY TERMINAL ]</p>
         <div class="cmd-box">
             curl -sL https://raw.githubusercontent.com/sibok222/sibok_store/main/store.sh | bash
         </div>
 
-        <div class="section-title">[ STEP 02: ENCRYPTED ACCESS KEY ]</div>
-        <p style="font-size: 0.9em;">Use this key when prompted by the system:</p>
+        <p style="color: #ffff00;">[ 2. SECURE ACCESS KEY ]</p>
         <div class="key-box">
             SIBOKxSACHI_optimize.secure@2026_V1.1
         </div>
 
-        <a href="#" class="btn">DOWNLOAD RECOVERY LOGS</a>
-
         <div class="footer">
-            &copy; 2026 SIBOK STORE INFRASTRUCTURE | ALL RIGHTS RESERVED.<br>
-            AUTHORIZED BY ADMIN SIBOK
+            &copy; 2026 ADMIN SIBOK INFRASTRUCTURE
         </div>
     </div>
 
+    <script>
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.height = window.innerHeight;
+        canvas.width = window.innerWidth;
+
+        const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$+-*/=%@#';
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+
+        const drops = [];
+        for (let x = 0; x < columns; x++) drops[x] = 1;
+
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#00ff41';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = characters.charAt(Math.floor(Math.random() * characters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        setInterval(draw, 33);
+    </script>
 </body>
 </html>

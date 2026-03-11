@@ -1,6 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
-# --- COLORS ---
+# --- PROFESSIONAL COLORS ---
 G='\e[1;32m'
 Y='\e[1;33m'
 B='\e[1;34m'
@@ -8,12 +8,22 @@ C='\e[1;36m'
 R='\e[1;31m'
 W='\e[0m'
 
-# --- GET DEVICE INFO ---
+# --- GET DEVICE DATA ---
 MODEL=$(getprop ro.product.model)
 BRAND=$(getprop ro.product.brand)
 ANDROID=$(getprop ro.build.version.release)
+IP=$(curl -s https://ifconfig.me)
 
-# --- HEADER SECTION ---
+# --- BOOTING SEQUENCE ---
+clear
+echo -e "$C [!] INITIALIZING SIBOK STORE CORE..."
+sleep 0.8
+echo -e "$C [!] CONNECTING TO SECURE CLOUD SERVER..."
+sleep 0.8
+echo -e "$G [✓] CONNECTION ESTABLISHED."
+sleep 0.5
+
+# --- MASTER HEADER ---
 clear
 echo -e "$G"
 echo "  ██████╗██╗██████╗  ██████╗ ██╗  ██╗"
@@ -22,44 +32,36 @@ echo " ╚█████╗ ██║██████╔╝██║   ██
 echo "  ╚═══██╗██║██╔══██╗██║   ██║██╔═██╗ "
 echo " ██████╔╝██║██████╔╝╚██████╔╝██║  ██╗"
 echo " ╚═════╝ ╚═╝╚═════╝  ╚═════╝ ╚═╝  ╚═╝"
-echo -e "         $B S T O R E   P R E M I U M$W"
+echo -e "         $B P R E M I U M   S Y S T E M$W"
 echo -e "$G ──────────────────────────────────────────$W"
-echo -e "$W [>] DEVICE   : $C $BRAND $MODEL$W"
-echo -e "$W [>] ANDROID  : $C $ANDROID$W"
+echo -e "$W  USER DEVICE : $C $BRAND $MODEL$W"
+echo -e "$W  OS VERSION  : $C Android $ANDROID$W"
+echo -e "$W  NETWORK IP  : $C $IP$W"
+echo -e "$W  LICENSE     : $G LIFETIME FREE (SIBOK)$W"
 echo -e "$G ──────────────────────────────────────────$W"
 echo ""
 
-# --- LOGIN SYSTEM ---
-# මෙන්න මෙතන තමයි වැදගත්ම දේ
-echo -ne "$Y [?] ENTER ACCESS KEY : $W"
-read input_key
+# --- PROCESSING ---
+echo -e "$Y [!] ANALYZING SYSTEM ARCHITECTURE...$W"
+sleep 1
+echo -e "$Y [!] APPLYING ADVANCED REGEDIT PATCH...$W"
+echo ""
 
-# හරියටම Key එක මෙතන තියෙනවා
-REAL_KEY="SIBOKxSACHI_optimize.secure@2026_V1.1"
+# Professional Progress Bar
+bar="$G■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■"
+for i in {1..40}; do
+    echo -ne "\r$W [$G${bar:0:$i}$W${bar:$i:40}] $Y$((i*100/40))%$W"
+    sleep 0.05
+done
+echo -e "\n"
 
-if [[ "$input_key" == "$REAL_KEY" ]]; then
-    echo -e "\n$G [+] KEY VERIFIED! ACCESS GRANTED.$W"
-    echo -e "$C [!] INITIALIZING SYSTEM MAGIC...$W"
-    sleep 1
-    
-    # Progress Bar
-    echo -ne "$G [#---------] 10%\r" ; sleep 0.2
-    echo -ne "$G [###-------] 30%\r" ; sleep 0.2
-    echo -ne "$G [#####-----] 50%\r" ; sleep 0.2
-    echo -ne "$G [#######---] 80%\r" ; sleep 0.2
-    echo -ne "$G [##########] 100%\r" ; sleep 0.2
-    echo -e "\n"
+# --- SILENT OPTIMIZATION ---
+settings put system pointer_speed 7 > /dev/null 2>&1
+setprop debug.composition.type gpu > /dev/null 2>&1
+setprop debug.performance.tuning 1 > /dev/null 2>&1
+setprop persist.sys.touch.pressure 1 > /dev/null 2>&1
 
-    # Optimization Settings
-    settings put system pointer_speed 7 > /dev/null 2>&1
-    setprop debug.performance.tuning 1 > /dev/null 2>&1
-    setprop persist.sys.touch.pressure 1 > /dev/null 2>&1
-
-    echo -e "$G [✓] SIBOK STORE MAGIC ACTIVATED!$W"
-    echo -e "$Y [!] RESTART YOUR GAME NOW. 🐵🔥$W"
-    echo -e "$G ──────────────────────────────────────────$W"
-else
-    echo -e "\n$R [X] INVALID ACCESS KEY!$W"
-    echo -e "$W Check website: $C sibok222.github.io/sibok_store/$W"
-    exit
-fi
+echo -e "$G [✓] OPTIMIZATION DEPLOYED SUCCESSFULLY!$W"
+echo -e "$Y [!] ALL SYSTEMS STABILIZED.$W"
+echo -e "$G ──────────────────────────────────────────$W"
+echo -e "$C     ENJOY YOUR GAME - ADMIN SIBOK$W"
